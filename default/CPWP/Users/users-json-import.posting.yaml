@@ -1,0 +1,31 @@
+name: users json import
+method: POST
+url: http://localhost:5100/cmp/api/users/import-json
+body:
+  content: |-
+    {
+      "organization": "68d5ad54ec0b3c0b6651ec11",
+      "users": [
+        {
+          "login": "someguycluepointscom",
+          "name": "this guy",
+          "email": "someguy@cluepoints.com",
+          "roles": [],
+          "studies": [],
+          "as_id": "41a94631-d501-4cd9-87af-f03add206c48"
+        }
+      ]
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

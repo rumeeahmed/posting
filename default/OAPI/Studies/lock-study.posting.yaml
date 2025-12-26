@@ -1,0 +1,12 @@
+name: lock study
+url: http://localhost:5100/cmp/oapi/v1.0/studies/68d6b3aaf8c64c12310a31d8/qtls
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

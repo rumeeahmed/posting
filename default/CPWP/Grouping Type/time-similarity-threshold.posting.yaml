@@ -1,0 +1,39 @@
+name: time similarity threshold
+url: http://localhost:5100/cmp/api/private/snapshots/:snaphost_id/grouping_types/center/time_similarity_threshold
+body:
+  content: |-
+    {
+      "variable": "693adae03a82649a41f7cbeb",
+      "meta_filter_id": "693adae13a82649a41f7cbf2",
+      "location": "1098"
+
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+params:
+- name: location
+  value: '1098'
+- name: variable
+  value: 6926f391e74343249a61f486
+- name: kri_forced
+  value: 'true'
+- name: with_highlighted_records
+  value: 'true'
+- name: with_entities_for_comparison
+  value: 'true'
+- name: meta_filter_id
+  value: 6926f391e74343249a61f486
+path_params:
+- name: snaphost_id
+  value: 693adadedfe3882c11919e64
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

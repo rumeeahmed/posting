@@ -1,0 +1,20 @@
+name: create signal
+method: POST
+url: http://localhost:5100/cmp/api/signals
+body:
+  content: |-
+    {
+      "snapshot_id": ""
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

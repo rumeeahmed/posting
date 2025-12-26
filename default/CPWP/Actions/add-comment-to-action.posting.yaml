@@ -1,0 +1,19 @@
+name: add comment to action
+method: POST
+url: http://localhost:5100/cmp/api/actions/689f5b4b50a0f56b3422eee2/comments
+body:
+  content: '{ "comment": "this is a third comment"}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_request: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

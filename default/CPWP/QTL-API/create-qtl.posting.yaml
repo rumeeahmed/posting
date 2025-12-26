@@ -1,0 +1,26 @@
+name: create qtl
+method: POST
+url: http://localhost:5100/cmp/api/private/qtl-api/69259b4273c431dd68b0cf06/qtls
+body:
+  content: |-
+    {
+      "name": "this is a qtl",
+      "expected": 1.0,
+      "threshold": {
+        "above_high": 3,
+        "above_medium": 2
+      }
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

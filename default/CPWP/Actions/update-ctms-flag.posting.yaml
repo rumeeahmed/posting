@@ -1,0 +1,17 @@
+name: update ctms flag
+method: POST
+url: http://localhost:5100/cmp/api/actions/{action_id}
+body:
+  content: '{ "ctms_action": true}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

@@ -1,0 +1,20 @@
+name: export qtl dashboard
+url: http://localhost:5100/cmp/api/qtl-api/693fda8407bb25a25e737df7/qtls/export_dashboard
+body:
+  content: '{}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+params:
+- name: list_archived
+  value: 'true'
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

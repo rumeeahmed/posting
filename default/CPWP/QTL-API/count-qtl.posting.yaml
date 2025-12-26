@@ -1,0 +1,21 @@
+name: count qtl
+url: http://localhost:5100/cmp/api/qtl-api/694ac8afac963131691d961b/n_qtls
+body:
+  content: '{"list_archived": true"}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+params:
+- name: list_archived
+  value: 'true'
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_request: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

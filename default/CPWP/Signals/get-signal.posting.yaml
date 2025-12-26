@@ -1,0 +1,11 @@
+name: get signal
+url: http://localhost:5100/cmp/api/signals/68f239ba118ecb5fab88ba92
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

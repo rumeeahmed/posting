@@ -1,0 +1,47 @@
+name: create kri
+method: POST
+url: http://localhost:5100/cmp/api/ract/assessments/68d517cccb0780ede8b0f278/key-risk-indicators
+body:
+  content: |-
+    {
+        "data": {
+            "label": "dsfsd",
+            "description": "sdfsd",
+            "kri_category_id": "68d5174787d5f84918a62fe0",
+            "code": "1",
+            "weight": 1,
+            "score_thresholds": {
+                "above_medium": 1.3,
+                "above_high": 2,
+                "below_high": null,
+                "below_medium": null,
+                "orientation": "above"
+            },
+            "value_thresholds": {
+                "above_medium": 3,
+                "above_high": 4,
+                "below_high": null,
+                "below_medium": null,
+                "orientation": "above"
+            },
+            "rule": "sdsad",
+            "action": "",
+            "automation_enabled": false
+        },
+        "relationships": {
+            "risk_ids": [
+                "68d517cccb0780ede8b0f237"
+            ]
+        }
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

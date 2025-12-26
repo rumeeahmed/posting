@@ -1,0 +1,17 @@
+name: delete singal comment
+method: DELETE
+url: http://localhost:5100/cmp/api/signals/68b71b6c20ffe52a53b349a0/comments/68b723ae20ffe52a53b349a9
+body:
+  content: '{}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

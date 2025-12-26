@@ -1,0 +1,17 @@
+name: get quantile proportions
+url: http://localhost:5100/cmp/api/qtl-api/qtls/68bace35fc1b163b7914ce78/quantile_proportions
+body:
+  content: '{"max_n_observations": 100}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

@@ -1,0 +1,12 @@
+name: grouping type test details
+url: http://localhost:5100/cmp/api/private/snapshots/6908e0655a96360a30daf347/grouping_types/center/test_details
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

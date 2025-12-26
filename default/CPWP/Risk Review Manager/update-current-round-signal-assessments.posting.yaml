@@ -1,0 +1,32 @@
+name: update current round signal assessments
+method: PATCH
+url: http://localhost:5100/cmp/api/studies/68a491f12ab9cd8f1ca9b494/RRM/rounds/current/modifications
+body:
+  content: |-
+    {
+      "signal_id": "68a492042ab9cd8f1ca9b52b",
+      "grouping_type": "center",
+      "location_id": "414",
+      "field": "new_state",
+      "state": "failed",
+      "error_message": "everything failed",
+      "modifications": [
+        {
+          "field": "assignee_id",
+          "state": "done",
+          "error_message": null
+        }
+      ]
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

@@ -1,0 +1,11 @@
+name: get rounds
+url: http://localhost:5100/cmp/api/studies/{study_id}/RRM/rounds
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

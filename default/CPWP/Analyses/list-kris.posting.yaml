@@ -1,0 +1,17 @@
+name: list kris
+url: http://localhost:5100/cmp/api/private/analyses/692da0613b6393b43135c4d4/kris
+body:
+  content: '{}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: content-type
+  value: application/json
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

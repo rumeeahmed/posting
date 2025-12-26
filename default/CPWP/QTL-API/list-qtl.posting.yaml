@@ -1,0 +1,30 @@
+name: list qtl
+url: :url/cmp/api/qtl-api/:snapshot_id/qtls
+body:
+  content: '{}'
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+- name: username
+  value: rumee.ahmed@cluepoints.com
+- name: password
+  value: Xesbkksd123456!
+params:
+- name: list_archived
+  value: 'true'
+path_params:
+- name: url
+  value: https://staging-internal.cluepoints.com
+- name: snapshot_id
+  value: 69287d018dad896411ef8cf7
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_request: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

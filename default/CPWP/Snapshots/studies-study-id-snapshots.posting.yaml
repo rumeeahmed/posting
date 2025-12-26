@@ -1,0 +1,11 @@
+name: studies/{study_id}/snapshots
+url: http://localhost:5100/cmp/api/studies/689c85b4dbfc87e503c20a6c/snapshots
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

@@ -1,0 +1,21 @@
+name: update study
+method: PUT
+url: http://localhost:5100/cmp/api/studies/689f5ab050a0f56b3422ed45
+body:
+  content: |-
+    {
+      "description": "new study description"
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

@@ -1,0 +1,16 @@
+name: list actions
+url: http://localhost:5100/cmp/api/actions
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+params:
+- name: snapshot_id
+  value: 689c85b7dbfc87e503c20a7d
+- name: history
+  value: 'true'
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

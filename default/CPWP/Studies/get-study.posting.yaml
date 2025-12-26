@@ -1,0 +1,12 @@
+name: get study
+url: http://localhost:5100/cmp/api/studies/689f5ab050a0f56b3422ed45
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_response: cp-auth-token-generator/posting_scripts.py

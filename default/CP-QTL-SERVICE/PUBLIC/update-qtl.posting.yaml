@@ -1,0 +1,21 @@
+name: update qtl
+method: POST
+url: :url/qtlservice/api/public/v2/qtl/update_qtl
+body:
+  content: |-
+    {
+      "qtl_id": "",
+      "name": "",
+      "rationale": "new update",
+      "expected": 1
+    }
+  content_type: application/json
+headers:
+- name: content-type
+  value: application/json
+path_params:
+- name: url
+  value: https://staging-internal.cluepoints.com
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_request: cp-auth-token-generator/posting_scripts.py

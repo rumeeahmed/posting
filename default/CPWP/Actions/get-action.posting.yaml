@@ -1,0 +1,18 @@
+name: get action
+url: :url/cmp/api/actions/:action_id
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: $cookie
+  enabled: false
+path_params:
+- name: url
+  value: http://localhost:5100
+- name: action_id
+  value: '12345'
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
+  on_request: cp-auth-token-generator/posting_scripts.py

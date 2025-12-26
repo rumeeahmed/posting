@@ -1,0 +1,14 @@
+name: get snapshot
+url: http://localhost:5100/cmp/api/snapshots/6908e0655a96360a30daf347
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+params:
+- name: created_by
+  value: 'True'
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

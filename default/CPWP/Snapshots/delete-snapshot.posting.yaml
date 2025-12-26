@@ -1,0 +1,12 @@
+name: delete snapshot
+method: DELETE
+url: http://localhost:5100/cmp/api/snapshots/{snapshot_id}
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py

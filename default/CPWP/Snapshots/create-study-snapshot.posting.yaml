@@ -1,0 +1,20 @@
+name: create study snapshot
+method: POST
+url: http://localhost:5100/cmp/api/studies/689c85b4dbfc87e503c20a6c/snapshots
+body:
+  content: |-
+    {
+      "name": "name"
+    }
+  content_type: application/json
+auth:
+  type: bearer_token
+  bearer_token:
+    token: $auth_token
+headers:
+- name: Cookie
+  value: ${cookie}
+- name: content-type
+  value: application/json
+scripts:
+  setup: cp-auth-token-generator/posting_scripts.py
